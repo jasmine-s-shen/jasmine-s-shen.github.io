@@ -1,0 +1,23 @@
+---
+import "../styles/global.css";
+
+const { beforeImage, afterImage, beforeLabel = "Before", afterLabel = "After" } = Astro.props;
+---
+
+<section class="before-after">
+  <figure>
+    <img src={beforeImage} alt={`${beforeLabel}`} loading="lazy" />
+    <figcaption>{beforeLabel}</figcaption>
+    <div class="before-after-description">
+      <slot name="before" />
+    </div>
+  </figure>
+
+  <figure>
+    <img src={afterImage} alt={`${afterLabel}`} loading="lazy" />
+    <figcaption>{afterLabel}</figcaption>
+    <div class="before-after-description">
+      <slot name="after" />
+    </div>
+  </figure>
+</section>

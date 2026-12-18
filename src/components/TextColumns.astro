@@ -1,0 +1,31 @@
+---
+import "../styles/global.css";
+
+const {
+  columns = 2,
+  widths,
+  gap = "32px",
+  title,
+} = Astro.props;
+
+const columnWidths = Array.isArray(widths)
+  ? widths.join(" ")
+  : widths || `repeat(${columns}, minmax(0, 1fr))`;
+
+const columnIndexes = Array.from(
+  { length: columns },
+  (_, index) => index + 1
+);
+---
+
+<section
+  class="text-columns"
+  style={`--text-columns: ${columnWidths}; --text-columns-gap: ${gap}`}
+>
+  {title && <h3 class="text-column-title">{title}</h3>}
+  {columnIndexes.map((index) => (
+    <div class="text-column">
+      <slot name={`column-${index}`} />
+    </div>
+  ))}
+</section>

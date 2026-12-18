@@ -1,0 +1,21 @@
+---
+import "../styles/global.css";
+
+const { title, category, description, href, image } = Astro.props;
+---
+
+<a href={href} class="project-card">
+    <div class="project-image">
+        {image ? (
+            <img src={image} alt={title} />
+        ) : (
+            <div class="project-placeholder"></div>
+        )}
+    </div>
+
+    <div class="project-info">
+        <span class="project-category">{category}</span>
+        <h3 class="project-title">{title}</h3>
+        <p class="project-description">{description}</p>
+    </div>
+</a>

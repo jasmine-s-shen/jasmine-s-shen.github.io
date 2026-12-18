@@ -1,0 +1,23 @@
+---
+import "../styles/global.css";
+
+const {
+  title,
+  image,
+  imageAlt = "",
+  position = "right",
+} = Astro.props;
+---
+
+<section class={`text-image-section image-${position}`}>
+  <div class="text-image-copy">
+    {title && <h3>{title}</h3>}
+    <div class="text-image-body">
+      <slot />
+    </div>
+  </div>
+
+  <figure class="text-image-visual">
+    <img src={image} alt={imageAlt} loading="lazy" />
+  </figure>
+</section>

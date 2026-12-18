@@ -1,0 +1,21 @@
+---
+import "../styles/global.css";
+
+const { currentSlug, projects } = Astro.props;
+---
+
+<nav class="project-navigation" aria-label="Project navigation">
+  <a href="/#work">All Work</a>
+
+  {projects.map((project: { slug: string; title: string }) =>
+    project.slug === currentSlug ? (
+      <span aria-current="page" class="current-project">
+        {project.title}
+      </span>
+    ) : (
+      <a href={`/work/${project.slug}`}>
+        {project.title}
+      </a>
+    )
+  )}
+</nav>

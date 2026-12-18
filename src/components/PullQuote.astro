@@ -1,0 +1,26 @@
+---
+import "../styles/global.css";
+
+const {
+  quote,
+  attribution,
+  role,
+  width = "100%",
+} = Astro.props;
+---
+
+<figure
+  class="pull-quote"
+  style={`--quote-width: ${width}`}
+>
+  <blockquote>
+    {quote}
+  </blockquote>
+
+  {(attribution || role) && (
+    <figcaption>
+      {attribution && <strong>{attribution}</strong>}
+      {role && <span>{role}</span>}
+    </figcaption>
+  )}
+</figure>

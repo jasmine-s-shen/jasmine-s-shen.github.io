@@ -1,0 +1,268 @@
+---
+title: "Robot Interface Redesign"
+summary: "Redesigning a robot interface around how field crews actually work."
+category: "UX Research · Product Design"
+cardImage: "/images/robot-interface-redesign-project-card.png"
+heroImage: "/images/robot-interface-redesign-hero.png"
+---
+
+import TextImageSection from "../../components/TextImageSection.astro";
+import BeforeAfter from "../../components/BeforeAfter.astro";
+import ImageFigure from "../../components/ImageFigure.astro";
+import TextColumns from "../../components/TextColumns.astro";
+import PullQuote from "../../components/PullQuote.astro";
+import DecisionMatrix from "../../components/DecisionMatrix.astro";
+import ScreenshotGallery from "../../components/ScreenshotGallery.astro";
+
+<TextColumns columns={3} widths={["max-content", "max-content", "max-content"]} gap="60px">
+  <div slot="column-1" class="case-study-detail">
+
+  ### Timeline
+
+    <div class="case-study-detail-list">
+      <span>August 2025 - Present (16 months)</span>
+    </div>
+
+  </div>
+
+  <div slot="column-2" class="case-study-detail">
+
+  ### Team
+
+    <div class="case-study-detail-list">
+      <span>2 Developers</span>
+      <span>2 Robot BE Developers</span>
+      <span>1 QA Engineer</span>
+      <span>1 Lead Product Owner</span>
+    </div>
+
+  </div>
+
+  <div slot="column-3" class="case-study-detail">
+
+  ### Contribution
+
+    <div class="case-study-detail-list">
+      <span>Surveys & Interviews</span>
+      <span>Ideation & Wireframing</span>
+      <span>Prioritization</span>
+      <span>Requirements Gathering & Ticket Creation</span>
+    </div>
+
+  </div>
+</TextColumns>
+
+<div class="text-content">
+
+### Context
+## Field crews use a robot-specific interface to collect pipe inspection data and ensure it reaches the right destinations for future data processing and reporting.
+
+</div>
+
+<ImageFigure
+  image="/images/robot-interface-redesign-context-diagram.png"
+  alt="Project workflow overview"
+  caption="Inspection project workflow overview"
+  align="center"
+/>
+
+<div class="text-content">
+
+- Field crew teams of about 2-5 (1 crew lead, remaining crew members) are responsible for capturing deployment metadata, configuring and launching the robot, and reviewing and backing up the deployment recording.
+- The original user interface was developed for two years in conjunction with a new large-diameter multi-sensor pipe inspection robot.
+- The interface was hosted on the robot and interacted with legacy hardware and software (like counter spool and the counter-encoding program). 
+
+### Problem
+## Key assumptions did not match real-world workflows.
+
+- **One vs. Two devices:** The initial interface assumed one crew member using one device, but robot setup and deployment metadata tracking (location, manholes, etc.) are handled by different crew members, potentially in different locations.
+- **Single review vs. Two-stage review:** The initial interface assumed a single quick review after the deployment. In practice, there is also an in-depth end-of-day review to scrub data, align counter readings with video, identify and record payout of intermediate manholes. That feeds splitting deployments per pipe for processing, coding, and reporting.
+- **Single app vs. Fragmented toolset:** Crews relied on external tools to fill workflow gaps, including a legacy UI that created counter header files, manual file transfers to hard drive for data backup, web tracker for deployment scope, and external media players for in-depth review.
+
+### Research
+## I compiled a feedback summary document before proposing changes and weighing tradeoffs.
+
+- Feedback gathered August-November 2025 from internal field crew, robotics, maintenance, and processing teams after initial deployments using the interface.
+- Sent an open feedback survey, conducted an interview, and requested contextual workflow videos from field crews.
+
+<PullQuote
+  quote="We need to be able to create a counter file without having to plug in old equipment to properly name a counter file. As of now there is no connection between the counter program we run while inspecting and [the robot] itself."
+  attribution="Field Crew User"
+  role="Evidence of reliance on legacy UI"
+/>
+
+<PullQuote
+  quote="Currently post deployment, I’ve been watching the video for each camera and sensor individually which takes a bit of time. Without the counter file matching up with the footage, I am unable to tell distance manhole to manhole."
+  attribution="Crew Lead"
+  role="Evidence of missing in-depth review features"
+/>
+
+</div>
+
+<DecisionMatrix
+  columns={[
+    "Key Decision",
+    "Implementation",
+    "Alternative",
+    "Benefit",
+    "Tradeoff"
+  ]}
+  highlightColumn={0}
+  rows={[
+    {
+      label: "Split into two apps",
+      values: [
+        "Lite on the robot for robot-related setup, preview, review. App on the truck laptop for detailed metadata, backup, and in-depth review.",
+        "Single app on robot that can be used on multiple connected devices",
+        "Lite does not need to handle heavier processes like file transfers. App does not need to be in range of and connected to robot.",
+        "Introduces some complexity and potential data syncing issues",
+      ]
+    },
+    {
+      label: "Defer customer scope data (PCMs)",
+      values: [
+        "Crews enter deployment metadata fields manually. Frequently reused fields are pre-populated.",
+        "Keep autopopulation by importing existing scope data provided by customer",
+        "Field feedback showed customer data was inconsistent and produced duplicates",
+        "May increase frequency of incorrect or mistyped values",
+      ]
+    },
+    {
+      label: "Preview and record all connected sensors",
+      values: [
+        "The UI errors if a required sensor is missing, warns if an unrequired sensor is connected, and asks for confirmation to ignore sensor errors.",
+        "Keep automatic enabling of prescribed equipment configuration. Manually enable/disable sensors if there are connection issues or optionally collecting extra.",
+        "Increased speed and flexibility in field to be able to see connected sensors and if there are missing or extra sensors",
+        "Requires disconnecting sensors that crew does not want to be recorded",
+      ]
+    },
+  ]}
+/>
+
+<div class="text-content">
+
+### Solution
+## The single interface was split into two components for different contexts: robot-hosted Lite and desktop App.
+
+</div>
+
+<BeforeAfter
+  beforeImage="/images/robot-interface-redesign-before-workflow.png"
+  afterImage="/images/robot-interface-redesign-after-workflow.png"
+  beforeLabel="Original workflow"
+  afterLabel="Redesigned workflow"
+>
+  <div slot="before">
+
+  - Unintended use of multiple external tools
+  - Incomplete data backup functionality, manual file transfer required
+
+  </div>
+  <div slot="after">
+
+  - Improves integration with counter program, eliminating use of legacy UI
+  - Eliminates use of media player for in-depth review and web tracker
+  - Adds automatic data backup feature with error feedback on setup
+
+  </div>
+</BeforeAfter>
+
+<BeforeAfter
+  beforeImage="/images/robot-interface-redesign-before-mission-configuration.png"
+  afterImage="/images/robot-interface-redesign-after-mission-configuration.png"
+  beforeLabel="Original Mission Configuration"
+  afterLabel="Redesigned App & Lite Mission Configuration"
+>
+  <div slot="before">
+
+  - Included unnecessary fields (ex. Authority, Location Code)
+  - Missing fields (ex. Pipe Width, Robot Number)
+  - Two submit steps to first retrieve customer scope data from PCMs and then submit form
+
+  </div>
+  <div slot="after">
+
+  - All required fields present and needed by at least one stakeholder
+  - Detailed metadata capture on App. Abbreviated form on Lite with only fields relevant for robot and data matching
+  - Simplified data entry with one submit action (larger button for accessibility for outdoor use)
+
+
+  </div>
+</BeforeAfter>
+
+<BeforeAfter
+  beforeImage="/images/robot-interface-redesign-before-preview.png"
+  afterImage="/images/robot-interface-redesign-after-preview.png"
+  beforeLabel="Original Preview"
+  afterLabel="Redesigned Lite Preview"
+>
+  <div slot="before">
+
+  - Sensor and peripheral settings too granular for routine deployments
+  - Confusing and inconsistent enabling of sensors according to equipment configuration
+
+  </div>
+  <div slot="after">
+
+  - Display only preview images. Settings moved to Diagnostics page for testing and troubleshooting
+  - Enable preview and recording for all connected sensors
+
+  </div>
+</BeforeAfter>
+
+<BeforeAfter
+  beforeImage="/images/robot-interface-redesign-before-review.png"
+  afterImage="/images/robot-interface-redesign-after-review.png"
+  beforeLabel="Original Review"
+  afterLabel="Redesigned Lite & App Review"
+>
+  <div slot="before">
+
+  - Snapshots from each sensor's recording okay for quick review
+  - Counter not necessary at quick review step
+  - Review can be accessed at any time
+
+  </div>
+  <div slot="after">
+
+  - Fewer snapshots for quick review on Lite
+  - Full recordings with synced counter and sensor data on App
+  - Review on Lite accessed immediately after deployment end. Review on App accessed as needed from backed up files on hard drive.
+
+  </div>
+</BeforeAfter>
+
+<div class="text-content">
+
+{/*FUTURE: visuals: back up gif, recordings table gif, diagnostics page*/}
+
+</div>
+
+<div class="text-content">
+
+### Outcome
+## Early feedback is positive but currently in development and testing, so no post-launch results yet.
+- Initial testing of the Lite and robot by the backend team is going relatively well and has surfaced some UI and backend bugs.
+- Initial UX feedback on the Lite suggests minor improvements to mission configuration (show already-used deployment numbers and warn on duplicates), preview (add option to preview without lights on for in-office or daylight testing outside the pipe), and diagnostics (clean up dynamic display). These suggestions will be evaluated and implemented in a later version.
+
+</div>
+
+<TextColumns columns={2} title="Reflection">
+  <div slot="column-1">
+  
+  ## Looking forward
+
+  - For validation, testing needs to ensure data flows smoothly to and from external software such as the counter program, processing, and asset management platform. Also verify that the legacy external tools for counter files and in-depth review are no longer used.
+  - Track deployment errors that may be introduced by splitting the process between two apps, such as lost data from unmatched mission files, duplicate files or deployment numbers, and conflicting or incorrectly overwritten details.
+  - Continue soliciting feedback and incorporate high impact ideas. Also reconsider adding back PCMs and creating replacement for deployment tracker.
+
+  </div>
+
+  <div slot="column-2">
+
+  ## Lessons learned
+  1. **Observe workflows earlier.** Version 1 assumed one person on one device and a single review, based on initial interviews with crews and the robot development team. Real crews split work between the robot and the truck, and review happens twice. The lesson is to shadow real deployments before designing, not only interview.
+  2. **Break out of team silos.** Processing and reporting team needs that were originally missed were captured through better inter-team communication and feedback channels.
+
+  </div>
+</TextColumns>

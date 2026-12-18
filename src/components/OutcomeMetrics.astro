@@ -1,0 +1,23 @@
+---
+import "../styles/global.css";
+
+const {
+  metrics = [],
+  columns = 3,
+} = Astro.props;
+---
+
+<section
+  class="outcome-metrics"
+  style={`--metric-columns: ${columns}`}
+>
+  {metrics.map((metric: { value: string; label: string; description: string }) => (
+    <div class="outcome-metric">
+      <span class="outcome-value">{metric.value}</span>
+      <strong class="outcome-label">{metric.label}</strong>
+      {metric.description && (
+        <p class="outcome-description">{metric.description}</p>
+      )}
+    </div>
+  ))}
+</section>

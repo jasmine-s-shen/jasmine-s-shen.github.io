@@ -1,0 +1,46 @@
+
+---
+import "../styles/global.css";
+import Header from "../components/Header.astro";
+import Footer from "../components/Footer.astro";
+import ProjectNavigation from "../components/ProjectNavigation.astro";
+
+const { title, summary, cardImage, heroImage, currentSlug, projects } = Astro.props;
+---
+
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width" />
+    <meta name="description" content={summary} />
+    <title>{title} | Jasmine Shen</title>
+  </head>
+
+  <body>
+    <Header />
+
+    <main class="case-study container">
+      <header class="case-study-header">
+        <a href="/#work" class="back-link">← Back to all work</a>
+
+        <h1>{title}</h1>
+
+        <p class="case-study-summary">{summary}</p>
+
+        <figure class="case-study-image">
+          <img src={heroImage} alt={title} loading="lazy" />
+        </figure>
+      </header>
+
+      <div class="case-study-content">
+        <slot />
+      </div>
+      <ProjectNavigation
+        currentSlug={currentSlug}
+        projects={projects}
+      />
+    </main>
+
+    <Footer />
+  </body>
+</html>

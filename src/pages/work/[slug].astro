@@ -1,0 +1,48 @@
+---
+import { getCollection, render } from "astro:content";
+import CaseStudyLayout from "../../layouts/CaseStudyLayout.astro";
+
+export async function getStaticPaths() {
+  const projects = await getCollection("projects");
+
+  return projects.map((project) => ({
+    params: { slug: project.id },
+    props: {
+      projects: projects.map((p) => ({
+        slug: p.id,
+        title: p.data.title,
+        featureProject: p.data.featureProject ?? true,
+      })),
+    },
+  }));
+}
+
+const { slug } = Astro.params;
+const { projects } = Astro.props;
+
+const project = await getCollection("projects").then((entries) =>
+  entries.find((p) => p.id === slug)
+);
+
+if (!project) {
+  return Astro.redirect("/404");
+}
+
+const { Content } = await render(project);
+---
+
+<CaseStudyLayout
+  title={project.data.title}
+  summary={project.data.summary}
+  cardImage={project.data.cardImage}
+  heroImage={project.data.heroImage}
+  projects={projects
+  .filter((p) => p.featureProject)
+  .map((p) => ({
+    slug: p.slug,
+    title: p.title
+  }))}
+  currentSlug={project.id}
+>
+  <Content />
+</CaseStudyLayout>

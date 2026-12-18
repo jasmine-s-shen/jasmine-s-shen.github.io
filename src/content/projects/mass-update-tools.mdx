@@ -1,0 +1,290 @@
+---
+title: "Mass Update Tools"
+summary: "Replacing a support-ticket bottleneck with a batch and bulk edit workflow."
+category: "Product Ownership · Workflow Design"
+cardImage: "/images/mass-update-tools-project-card.png"
+heroImage: "/images/mass-update-tools-hero.png"
+---
+
+import TextImageSection from "../../components/TextImageSection.astro";
+import BeforeAfter from "../../components/BeforeAfter.astro";
+import ImageFigure from "../../components/ImageFigure.astro";
+import TextColumns from "../../components/TextColumns.astro";
+import OutcomeMetrics from "../../components/OutcomeMetrics.astro";
+import DecisionMatrix from "../../components/DecisionMatrix.astro";
+import PullQuote from "../../components/PullQuote.astro";
+
+<TextColumns columns={3} widths={["max-content", "max-content", "max-content"]} gap="60px">
+  <div slot="column-1" class="case-study-detail">
+
+  ### Timeline
+
+    <div class="case-study-detail-list">
+      <span>December 2025 - July 2026 (8 months)</span>
+    </div>
+
+  </div>
+
+  <div slot="column-2" class="case-study-detail">
+
+  ### Team
+
+    <div class="case-study-detail-list">
+      <span>5 Developers</span>
+      <span>1 QA Engineer</span>
+      <span>1 Tech Lead</span>
+    </div>
+
+  </div>
+
+  <div slot="column-3" class="case-study-detail">
+
+  ### Contribution
+
+    <div class="case-study-detail-list">
+      <span>User Interviews</span>
+      <span>Ideation & Wireframing</span>
+      <span>Story Creation & Acceptance Criteria</span>
+      <span>Feature Delivery</span>
+    </div>
+
+  </div>
+</TextColumns>
+
+<div class="text-content">
+
+### Context
+## Reporting team delivers pipe and manhole inspection data to municipalities/utilities.
+
+</div>
+
+<ImageFigure
+  image="/images/mass-update-tools-context-diagram.png"
+  alt="Project workflow overview"
+  caption="Inspection project workflow overview"
+  align="center"
+/>
+
+<div class="text-content">
+
+- A reporting team of about 40 (~10 QA/managers, ~30 coders) codes and reports inspection data to customers through a cloud wastewater asset management platform.
+- There are **100+ fields** per inspection and up to **hundreds of inspections** per project.
+- The team had just moved from a legacy local desktop app.
+
+### Problem
+## Reporting QA needed a way to group and mass update inspection fields to speed up weekly data delivery.
+- The legacy app had group labels and a way to view specific fields for each inspection in the table, which made queries more effective. The cloud platform did not. (editing fields still required export and re-import by Support, though)
+- Subsets of inspections had to be selected individually for export in the cloud platform, with no easy way to group them.
+- Bulk updates went to the support team, at about **30-60 minutes per ticket** and about **4 tickets per week**.
+
+### Solution Evaluation
+
+## I weighed 3 different approaches before choosing a smaller, faster solution.
+
+</div>
+
+<DecisionMatrix
+  columns={[
+    "",
+    "1. Full QA Tool",
+    "2. Batch & CSV Workflow",
+    "3. Upstream Improvements"
+  ]}
+  highlightColumn={1}
+  rows={[
+    {
+      label: "Implementation",
+      values: [
+        "High effort",
+        "Moderate effort",
+        "Longer-term effort"
+      ]
+    },
+    {
+      label: "Performance",
+      values: [
+        "Potential table performance impact",
+        "Protects core table performance",
+        "Reduces downstream data issues"
+      ]
+    },
+    {
+      label: "User experience",
+      values: [
+        "Integrated workflow",
+        "Reuses familiar spreadsheet workflow",
+        "Improves data setup"
+      ]
+    },
+    {
+      label: "Tradeoff",
+      values: [
+        "Greater complexity",
+        "Requires export/import",
+        "Does not solve immediate QA needs"
+      ]
+    }
+  ]}
+/>
+
+<div class="text-content">
+
+**Why Option 2:** ship sooner and protect performance
+
+## Communication with users was necessary to achieve buy-in.
+
+The reporting team wanted the in-platform tool to eliminate multiple steps in their workflow, but did not see the technical difficulty. At our monthly roundtable with about 10 QA/managers and the tech lead, the tradeoff was explained: core data table slowdowns, and no bandwidth for a deep dive into solving them.
+
+The team accepted the batch and export/import tools as a first version because the scope was much smaller and it could ship quickly, and delivering data is a weekly recurring process. Better project requirements and field mapping from imports through field work to completed inspections (Option 3) are valuable but would not eliminate edits, so it runs in parallel.
+
+### Solution
+## Reporting QA workflow was streamlined to minimize Support involvement.
+
+</div>
+
+<BeforeAfter
+  beforeImage="/images/mass-update-tools-before-workflow.png"
+  afterImage="/images/mass-update-tools-after-workflow.png"
+  beforeLabel="Original workflow"
+  afterLabel="Redesigned workflow"
+>
+  <div slot="before">
+
+  - Multi-step CSV creation
+  - Repeated support-team involvement
+  - Wait time of 30–60 minutes per request
+
+  </div>
+  <div slot="after">
+
+  - Single export to create editable CSV
+  - Self-service workflow
+  - Reduced support bottleneck
+
+  </div>
+</BeforeAfter>
+
+<div class="text-content">
+
+## UI elements were added to enable new workflow.
+
+</div>
+
+<TextImageSection
+  title=""
+  image="/images/mass-update-tools-design-1.png"
+  imageAlt="Batch column and edit dialog"
+  position="left"
+  class="wide"
+>
+
+  <h1>1</h1>
+
+  **Reporting batch label** in Reporting table to group and filter inspections into more manageable subsets of data for QA and releasing.
+
+  - Column placed before identifying field columns for discoverability & accessibility
+  - Edit button and dialog allow for creating and modifying labels
+
+</TextImageSection>
+
+<TextImageSection
+  title=""
+  image="/images/mass-update-tools-design-2.png"
+  imageAlt="Export dialog"
+  position="right"
+  class="wide"
+>
+
+  <h1>2</h1>
+
+  **Export selected inspections' fields to CSV** and edit externally.
+
+  - Export button and dialog specifies export type and email
+  - Downloaded CSV includes inspection ID and all header fields
+
+</TextImageSection>
+
+
+<TextImageSection
+  title=""
+  image="/images/mass-update-tools-design-3.png"
+  imageAlt="Import UI and email"
+  position="left"
+  class="wide"
+>
+
+  <h1>3</h1>
+
+  **Import to update header data**, automatically validates and scores.
+  
+  - Valid inspections are scored, invalid ones are flagged
+  - Results email lists successes and failures
+
+</TextImageSection>
+
+<div class="text-content">
+
+## Key Decisions
+
+1. **Keep statuses current and reliable by adding validate and score on import.** The old support process only updated the data, so the reporting team still had to re-validate and score some inspections themselves. Import now validates and scores which increases processing time, but sets the status automatically.
+2. **Maintain consistent location and UI for import.** I chose to include the import functionality in the existing Import page rather than import in the same context as the work and export. While this introduces an additional page navigation, it clarifies that all data coming into the platform goes through a single page.
+3. **Reinforce intended audiences for different pages by not including batch label in primarily customer-facing table.** The Reporting table was the logical home for the Reporting Batch field because it tracks inspection-level coding and release progress. However the reporting team also wanted it in the Asset Inventory which had a better export tool but is a primarily customer-facing, asset-level view. I kept internal fields out to preserve its focus, but am planning to add an improved export tool to the Reporting table as well.
+4. **Ship the batch label and the update tool separately.** This got a tool into users' hands sooner, and the batch label is useful for other verification tasks. For some users, it was only half of the ask though which led to some confusion.
+
+### Outcome
+## The new tools resulted in significant decrease in support tickets per month.
+
+</div>
+
+<OutcomeMetrics
+  columns={3}
+  metrics={[
+    {
+      value: "91%",
+      label: "Fewer support tickets",
+      description: "Reduced from 15 to 1.4 bulk-edit Jira tickets per month."
+    },
+    {
+      value: "7–13 hrs",
+      label: "Estimated monthly savings",
+      description: "Support time returned to other priorities."
+    },
+    {
+      value: "80+",
+      label: "Bulk updates completed",
+      description: "Updates completed during the first five months."
+    }
+  ]}
+/>
+
+{/* - **Down from 15 to 1.4 bulk edit tickets per month**. Averages calculated from the Support Jira board, January-June 2026 vs. July-November 2026 (shipped in late June).
+- **Estimated 7-13 support hours saved per month**, based on 30-60 minutes per ticket (ticket creation to marked done). */}
+
+<div class="text-content">
+
+## Initial adoption went smoothly, but a reliability bug was later found and resolved.
+
+The reporting team accepted the tools as an initial option but did not drop the request for an in-platform QA tool. We agreed to revisit it once the development team better understands optimizing tables and pulling data from the cloud.
+
+- **Initial feedback:** it worked smoothly per the training materials and was easy to use. High-volume requesters adopted it within one week of release.
+- **Later feedback:** users found a bug where random inspections were skipped on import and not updated. A workaround was available, and a fix shipped in November.
+</div>
+
+<TextColumns columns={2} title="Reflection">
+  <div slot="column-1">
+  
+  ## Looking forward
+
+  - Option 3 (fixing data issues at the source) is still in progress and likely will not eliminate edits entirely, which is why these tools shipped first.
+  - The in-platform QA tool was deferred, not rejected. It will be revisited once the team understands table optimization better.
+
+  </div>
+
+  <div slot="column-2">
+
+  ## Lessons learned
+  1. **Measure a baseline earlier.** It would have shown the actual need and priority, instead of relying on anecdotal evidence.
+  2. **Stress test with realistic data.** Testing used small amounts of test data, not large batches or the data the reporting team actually uses. Testing at real scale would likely have caught the skipped-inspection bug before release.
+
+  </div>
+</TextColumns>

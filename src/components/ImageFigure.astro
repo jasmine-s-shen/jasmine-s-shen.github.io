@@ -1,0 +1,20 @@
+---
+import "../styles/global.css";
+
+const {
+  image,
+  alt = "",
+  caption,
+  width = "100%",
+  align = "center",
+} = Astro.props;
+---
+
+<figure
+  class={`image-figure align-${align}`}
+  style={`--figure-width: ${width}`}
+>
+  <img src={image} alt={alt} loading="lazy" />
+
+  {caption && <figcaption>{caption}</figcaption>}
+</figure>

@@ -1,0 +1,26 @@
+---
+import "../styles/global.css";
+
+const {
+  images = [],
+  columns = 2,
+} = Astro.props;
+---
+
+<section class="screenshot-gallery" style={`--gallery-columns: ${columns}`}>
+  {images.map((image: { src: string; alt?: string; caption?: string; description?: string }) => (
+    <figure class="gallery-item">
+      <img src={image.src} alt={image.alt ?? ""} loading="lazy" />
+
+      {image.caption && (
+        <figcaption>
+          <strong>{image.caption}</strong>
+        </figcaption>
+      )}
+
+      {image.description && (
+        <p class="gallery-description">{image.description}</p>
+      )}
+    </figure>
+  ))}
+</section>
