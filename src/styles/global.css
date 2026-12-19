@@ -383,13 +383,16 @@ button {
 
 .before-after {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 24px;
+  grid-template-rows: minmax(0, 1fr) auto;
+  grid-auto-flow: column;
+  gap: 0px 24px;
   margin: 48px 0;
 }
 
 .before-after figure {
   margin: 0;
+  display: flex;
+  flex-direction: column;
 }
 
 .before-after img {
@@ -397,6 +400,7 @@ button {
   width: 100%;
   height: auto;
   border-radius: 4px;
+  margin: auto;
 }
 
 .before-after figcaption {
@@ -763,7 +767,11 @@ button {
   }
 
   .nav-links {
-    gap: 16px;
+    gap: 24px;
+  }
+
+  .nav-category {
+    display: none;
   }
 
   .hero {
@@ -798,8 +806,12 @@ button {
   }
 
   .before-after {
-    grid-template-columns: 1fr;
-    gap: 32px;
+    grid-template-rows: repeat(4, auto);
+    gap: 0px;
+  }
+
+  .before-after figure:nth-of-type(2) {
+    margin-top: 48px;
   }
 
   .screenshot-gallery {
@@ -851,18 +863,17 @@ button {
 
 @media (max-width: 420px) {
   .nav-links {
-    gap: 12px;
     font-size: 14px;
-  }
-
-  .nav-category {
-    visibility: hidden;
   }
 
   .hero-description {
     font-size: 14px;
     margin-left: 0px;
     margin-right: 0px;
+  }
+
+  .hero-eyebrow {
+    font-size: 12px;
   }
 
   .case-study-detail {

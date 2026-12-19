@@ -8,16 +8,18 @@ const { beforeImage, afterImage, beforeLabel = "Before", afterLabel = "After" } 
   <figure>
     <img src={beforeImage} alt={`${beforeLabel}`} loading="lazy" />
     <figcaption>{beforeLabel}</figcaption>
-    <div class="before-after-description">
-      <slot name="before" />
-    </div>
   </figure>
+
+  <div class="before-after-description">
+    <slot name="after" />
+  </div>
 
   <figure>
     <img src={afterImage} alt={`${afterLabel}`} loading="lazy" />
     <figcaption>{afterLabel}</figcaption>
-    <div class="before-after-description">
-      <slot name="after" />
-    </div>
   </figure>
+
+  <div class="before-after-description">
+    <slot name="after" />
+  </div>
 </section>
